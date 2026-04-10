@@ -1,5 +1,6 @@
 use crate::utils::fixture::{Env, PoolSetup, UserSetup};
 use crate::{TestContext, ORCA_ID, XORCA_ID};
+use solana_system_interface::{instruction as system_instruction, program as system_program};
 use xorca::find_pending_withdraw_pda;
 
 // Test that unstake operation succeeds with various amounts of pre-funding
@@ -27,8 +28,7 @@ fn test_unstake_dos_protection_various_pre_funding() {
             find_pending_withdraw_pda(&env.staker, &withdraw_index).unwrap();
 
         // Pre-fund the account
-        let transfer_ix =
-            solana_sdk::system_instruction::transfer(&env.staker, &pending_withdraw_pda, amount);
+        let transfer_ix = system_instruction::transfer(&env.staker, &pending_withdraw_pda, amount);
         env.ctx.sends(&[transfer_ix]).unwrap();
 
         // Attempt unstake - should succeed (use 1M per iteration)
@@ -41,7 +41,7 @@ fn test_unstake_dos_protection_various_pre_funding() {
                 unstaker_xorca_ata: env.staker_xorca_ata,
                 xorca_mint_account: XORCA_ID,
                 orca_mint_account: ORCA_ID,
-                system_program_account: solana_sdk::system_program::ID,
+                system_program_account: system_program::ID,
                 token_program_account: crate::TOKEN_PROGRAM_ID,
             }
             .instruction(xorca::UnstakeInstructionArgs {

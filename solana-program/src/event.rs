@@ -1,9 +1,9 @@
 use crate::error::ErrorCode;
-use borsh::{BorshDeserialize, BorshSerialize};
+use borsh::BorshSerialize;
 use pinocchio::{pubkey::Pubkey, ProgramResult};
 use shank::ShankType;
 
-#[derive(Debug, Clone, BorshSerialize, BorshDeserialize, ShankType)]
+#[derive(Debug, Clone, BorshSerialize, ShankType)]
 pub enum Event<'a> {
     Stake {
         orca_stake_amount: &'a u64,

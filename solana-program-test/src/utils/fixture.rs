@@ -2,7 +2,7 @@ use crate::{
     state_data, token_account_data, token_mint_data, TestContext, ATA_PROGRAM_ID, ORCA_ID,
     TOKEN_PROGRAM_ID, XORCA_ID, XORCA_PROGRAM_ID,
 };
-use solana_sdk::pubkey::Pubkey;
+use solana_pubkey::Pubkey;
 use xorca::{find_orca_vault_address, find_state_address};
 // (reserved) test math helpers could be added here if needed
 

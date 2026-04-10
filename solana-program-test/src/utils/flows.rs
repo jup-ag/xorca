@@ -1,7 +1,9 @@
 use crate::utils::fixture::Env;
 use crate::{ORCA_ID, SYSTEM_PROGRAM_ID, TOKEN_PROGRAM_ID, XORCA_ID};
 use litesvm::types::TransactionResult;
-use solana_sdk::{clock::Clock, pubkey::Pubkey, system_instruction};
+use solana_clock::Clock;
+use solana_pubkey::Pubkey;
+use solana_system_interface::instruction as system_instruction;
 use xorca::{
     find_pending_withdraw_pda, Stake, StakeInstructionArgs, Unstake, UnstakeInstructionArgs,
     Withdraw, WithdrawInstructionArgs,

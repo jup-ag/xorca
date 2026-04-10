@@ -4,10 +4,10 @@ use crate::{
     find_orca_vault_address, find_pending_withdraw_pda, find_state_address, PendingWithdraw, State,
 };
 use anyhow::Context;
-use solana_client::rpc_client::RpcClient;
 use solana_program_error::ProgramError;
 use solana_program_pack::Pack;
 use solana_pubkey::Pubkey;
+use solana_rpc_client::rpc_client::RpcClient;
 use spl_token_interface::state::{Account, Mint};
 use std::str::FromStr;
 

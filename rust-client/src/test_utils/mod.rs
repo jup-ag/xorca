@@ -4,14 +4,16 @@ use async_trait::async_trait;
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine as _};
 use serde::Deserialize;
 use serde_json::{json, Value};
-use solana_client::client_error::{ClientErrorKind, Result as RpcResult};
-use solana_client::rpc_client::{RpcClient, RpcClientConfig};
-use solana_client::rpc_request::RpcRequest;
-use solana_client::rpc_sender::{RpcSender, RpcTransportStats};
+use solana_commitment_config::CommitmentConfig;
 use solana_program::program_option::COption;
 use solana_program_pack::Pack;
 use solana_pubkey::Pubkey;
-use solana_sdk::commitment_config::CommitmentConfig;
+use solana_rpc_client::rpc_client::{RpcClient, RpcClientConfig};
+use solana_rpc_client::rpc_sender::{RpcSender, RpcTransportStats};
+use solana_rpc_client_api::{
+    client_error::{ErrorKind as ClientErrorKind, Result as RpcResult},
+    request::RpcRequest,
+};
 use spl_token_interface::state::{Account as TokenAccount, AccountState, Mint};
 use std::{collections::HashMap, path::Path, str::FromStr, u8};
 

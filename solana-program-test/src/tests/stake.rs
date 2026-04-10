@@ -7,7 +7,7 @@ use crate::utils::flows::stake_orca_with_unique;
 use crate::{
     assert_program_error, TestContext, ORCA_ID, TOKEN_PROGRAM_ID, XORCA_ID, XORCA_PROGRAM_ID,
 };
-use solana_sdk::pubkey::Pubkey;
+use solana_pubkey::Pubkey;
 use xorca::{
     find_state_address, Event, Stake, StakeInstructionArgs, TokenAccount, TokenMint,
     XorcaStakingProgramError,

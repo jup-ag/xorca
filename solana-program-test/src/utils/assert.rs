@@ -1,7 +1,7 @@
 use crate::TestContext;
 use borsh::BorshDeserialize;
 use litesvm::types::TransactionResult;
-use solana_sdk::pubkey::Pubkey;
+use solana_pubkey::Pubkey;
 use xorca::PendingWithdraw;
 use xorca::{AccountDiscriminator, Event, State, TokenAccount, TokenMint};
 use xorca_staking_program::util::math::convert_xorca_to_orca;

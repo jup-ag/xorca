@@ -2,11 +2,12 @@ use crate::{
     assert_program_error, TestContext, ATA_PROGRAM_ID, ORCA_ID, SYSTEM_PROGRAM_ID,
     TOKEN_PROGRAM_ID, XORCA_ID,
 };
-use solana_sdk::{
-    native_token::LAMPORTS_PER_SOL,
-    pubkey::Pubkey,
-    signature::{Keypair, Signer},
-};
+use solana_account::Account;
+use solana_keypair::Keypair;
+use solana_native_token::LAMPORTS_PER_SOL;
+use solana_pubkey::Pubkey;
+use solana_signer::Signer;
+use solana_system_interface::program as system_program;
 use xorca::{
     find_orca_vault_address, find_state_address, Initialize, InitializeInstructionArgs, State,
     TokenMint, XorcaStakingProgramError,
@@ -142,9 +143,9 @@ fn initialize_fails_with_insufficient_lamports() {
     // Drain payer lamports
     ctx.set_account(
         ctx.signer(),
-        solana_sdk::account::Account {
+        Account {
             lamports: 1000,
-            owner: solana_sdk::system_program::ID,
+            owner: system_program::ID,
             executable: false,
             rent_epoch: 0,
             data: vec![],

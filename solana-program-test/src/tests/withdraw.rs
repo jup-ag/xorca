@@ -10,8 +10,8 @@ use crate::utils::flows::{
 use crate::{
     assert_program_error, TestContext, ORCA_ID, SYSTEM_PROGRAM_ID, TOKEN_PROGRAM_ID, XORCA_ID,
 };
-use solana_sdk::clock::Clock;
-use solana_sdk::pubkey::Pubkey;
+use solana_clock::Clock;
+use solana_pubkey::Pubkey;
 use xorca::{
     find_pending_withdraw_pda, find_state_address, Event, PendingWithdraw, State, TokenAccount,
     Withdraw, WithdrawInstructionArgs, XorcaStakingProgramError,

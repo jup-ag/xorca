@@ -1,5 +1,8 @@
 use crate::{assert_program_error, TestContext};
-use solana_sdk::signature::Signer;
+use solana_keypair::Keypair;
+use solana_pubkey::Pubkey;
+use solana_signer::Signer;
+use solana_system_interface::program as system_program;
 use xorca::{
     find_state_address, Set, SetInstructionArgs, State, StateUpdateInstruction,
     XorcaStakingProgramError,
@@ -53,7 +56,7 @@ fn set_updates_update_authority() {
         ),
     )
     .unwrap();
-    let new_auth = solana_sdk::pubkey::Pubkey::new_unique();
+    let new_auth = Pubkey::new_unique();
     let ix = Set {
         update_authority_account: ctx.signer(),
         state_account: state,
@@ -74,7 +77,7 @@ fn set_fails_with_wrong_update_authority_signer() {
     let mut ctx = TestContext::new();
     let (state, state_bump) = find_state_address().unwrap();
     // Seed state with different authority than signer
-    let wrong_account = solana_sdk::pubkey::Pubkey::new_unique();
+    let wrong_account = Pubkey::new_unique();
     ctx.write_account(
         state,
         xorca::XORCA_STAKING_PROGRAM_ID,
@@ -106,7 +109,7 @@ fn set_fails_with_wrong_state_owner() {
     let (state, state_bump) = find_state_address().unwrap();
     ctx.write_account(
         state,
-        solana_sdk::system_program::ID,
+        system_program::ID,
         crate::state_data!(
             escrowed_orca_amount => 0,
             update_authority => ctx.signer(),
@@ -133,7 +136,7 @@ fn set_fails_with_wrong_state_owner() {
 fn set_fails_with_invalid_state_seeds() {
     let mut ctx = TestContext::new();
     // Create bogus state with correct owner but wrong seeds
-    let bogus_state = solana_sdk::pubkey::Pubkey::new_unique();
+    let bogus_state = Pubkey::new_unique();
     ctx.write_account(
         bogus_state,
         xorca::XORCA_STAKING_PROGRAM_ID,
@@ -164,7 +167,7 @@ fn set_fails_when_update_authority_not_signer() {
     let mut ctx = TestContext::new();
     let (state, state_bump) = find_state_address().unwrap();
 
-    let invalid_signer = solana_sdk::signature::Keypair::new();
+    let invalid_signer = Keypair::new();
 
     // Seed proper state
     ctx.write_account(
@@ -205,7 +208,7 @@ fn set_fails_when_signer_didnt_sign() {
     let mut ctx = TestContext::new();
     let (state, state_bump) = find_state_address().unwrap();
 
-    let non_signer = solana_sdk::signature::Keypair::new();
+    let non_signer = Keypair::new();
 
     // Seed proper state
     ctx.write_account(
@@ -396,7 +399,7 @@ fn set_fails_with_wrong_bump_in_state_data() {
     let mut ctx = TestContext::new();
 
     // Create a bogus state account with wrong address but correct owner
-    let bogus_state = solana_sdk::pubkey::Pubkey::new_unique();
+    let bogus_state = Pubkey::new_unique();
 
     // Use wrong bump in account data
     let wrong_bump = 0; // Wrong bump for bogus state

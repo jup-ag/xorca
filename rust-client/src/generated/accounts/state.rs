@@ -51,7 +51,7 @@ impl<'a> TryFrom<&solana_account_info::AccountInfo<'a>> for State {
 
 #[cfg(feature = "fetch")]
 pub fn fetch_state(
-    rpc: &solana_client::rpc_client::RpcClient,
+    rpc: &solana_rpc_client::rpc_client::RpcClient,
     address: &solana_pubkey::Pubkey,
 ) -> Result<crate::shared::DecodedAccount<State>, std::io::Error> {
     let accounts = fetch_all_state(rpc, &[*address])?;
@@ -60,7 +60,7 @@ pub fn fetch_state(
 
 #[cfg(feature = "fetch")]
 pub fn fetch_all_state(
-    rpc: &solana_client::rpc_client::RpcClient,
+    rpc: &solana_rpc_client::rpc_client::RpcClient,
     addresses: &[solana_pubkey::Pubkey],
 ) -> Result<Vec<crate::shared::DecodedAccount<State>>, std::io::Error> {
     let accounts = rpc
@@ -85,7 +85,7 @@ pub fn fetch_all_state(
 
 #[cfg(feature = "fetch")]
 pub fn fetch_maybe_state(
-    rpc: &solana_client::rpc_client::RpcClient,
+    rpc: &solana_rpc_client::rpc_client::RpcClient,
     address: &solana_pubkey::Pubkey,
 ) -> Result<crate::shared::MaybeAccount<State>, std::io::Error> {
     let accounts = fetch_all_maybe_state(rpc, &[*address])?;
@@ -94,7 +94,7 @@ pub fn fetch_maybe_state(
 
 #[cfg(feature = "fetch")]
 pub fn fetch_all_maybe_state(
-    rpc: &solana_client::rpc_client::RpcClient,
+    rpc: &solana_rpc_client::rpc_client::RpcClient,
     addresses: &[solana_pubkey::Pubkey],
 ) -> Result<Vec<crate::shared::MaybeAccount<State>>, std::io::Error> {
     let accounts = rpc

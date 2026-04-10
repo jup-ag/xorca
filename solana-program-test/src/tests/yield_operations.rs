@@ -695,7 +695,7 @@ fn yield_many_small_vs_one_large_full_cycle() {
     let withdraw_index_large = 2u8;
 
     // Act: each user unstakes all and withdraws
-    let pending_withdraw_account_small: solana_sdk::pubkey::Pubkey =
+    let pending_withdraw_account_small: solana_pubkey::Pubkey =
         crate::utils::flows::unstake_and_advance(
             &mut env_small,
             withdraw_index_small,

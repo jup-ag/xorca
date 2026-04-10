@@ -2,7 +2,8 @@ use crate::utils::fixture::{Env, PoolSetup, UserSetup};
 use crate::{
     assert_program_error, TestContext, ORCA_ID, SYSTEM_PROGRAM_ID, TOKEN_PROGRAM_ID, XORCA_ID,
 };
-use solana_sdk::pubkey::Pubkey;
+use solana_clock::Clock;
+use solana_pubkey::Pubkey;
 use xorca::{find_pending_withdraw_pda, find_state_address, XorcaStakingProgramError};
 
 // Test with state account having wrong bump in account data (non-zero but incorrect)
@@ -102,9 +103,9 @@ fn test_withdraw_pending_withdraw_wrong_bump_in_data() {
         .unwrap();
 
     // Advance time to allow withdrawal
-    let mut clock = env.ctx.get_sysvar::<solana_sdk::clock::Clock>();
+    let mut clock = env.ctx.get_sysvar::<Clock>();
     clock.unix_timestamp = 1000;
-    env.ctx.set_sysvar::<solana_sdk::clock::Clock>(&clock);
+    env.ctx.set_sysvar::<Clock>(&clock);
 
     let ix = xorca::Withdraw {
         unstaker_account: env.staker,

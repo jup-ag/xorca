@@ -2,20 +2,21 @@
 
 use borsh::{BorshDeserialize, BorshSerialize};
 use litesvm::{types::TransactionResult, LiteSVM};
-use solana_sdk::{
-    account::Account,
-    compute_budget::ComputeBudgetInstruction,
-    instruction::Instruction,
-    message::{Message, VersionedMessage},
-    native_token::LAMPORTS_PER_SOL,
-    packet::PACKET_DATA_SIZE,
-    program_error::ProgramError,
-    pubkey::Pubkey,
-    signature::Keypair,
-    signer::Signer,
-    transaction::VersionedTransaction,
-};
-use solana_sdk::{system_instruction, system_program};
+use serde::de::DeserializeOwned;
+use solana_account::Account;
+use solana_compute_budget_interface::ComputeBudgetInstruction;
+use solana_instruction::Instruction;
+use solana_keypair::Keypair;
+use solana_message::{Message, VersionedMessage};
+use solana_native_token::LAMPORTS_PER_SOL;
+use solana_packet::PACKET_DATA_SIZE;
+use solana_program_error::ProgramError;
+use solana_pubkey::{pubkey, Pubkey};
+use solana_signer::Signer;
+use solana_system_interface::{instruction as system_instruction, program as system_program};
+use solana_sysvar::{Sysvar, SysvarSerialize};
+use solana_sysvar_id::SysvarId;
+use solana_transaction::versioned::VersionedTransaction;
 use std::{cell::RefCell, error::Error, rc::Rc};
 use xorca::DecodedAccount;
 
@@ -24,19 +25,14 @@ mod tests;
 mod utils;
 
 pub const SYSTEM_PROGRAM_ID: Pubkey = system_program::ID;
-pub const JITO_TIP_ADDRESS: Pubkey =
-    solana_sdk::pubkey!("96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5");
-pub const TOKEN_PROGRAM_ID: Pubkey =
-    solana_sdk::pubkey!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
-pub const ORCA_ID: Pubkey = solana_sdk::pubkey!("orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE");
-pub const XORCA_ID: Pubkey = solana_sdk::pubkey!("xorcaYqbXUNz3474ubUMJAdu2xgPsew3rUCe5ughT3N");
-pub const XORCA_PROGRAM_ID: Pubkey =
-    solana_sdk::pubkey!("StaKE6XNKVVhG8Qu9hDJBqCW3eRe7MDGLz17nJZetLT");
-pub const ATA_PROGRAM_ID: Pubkey =
-    solana_sdk::pubkey!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+pub const JITO_TIP_ADDRESS: Pubkey = pubkey!("96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5");
+pub const TOKEN_PROGRAM_ID: Pubkey = pubkey!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+pub const ORCA_ID: Pubkey = pubkey!("orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE");
+pub const XORCA_ID: Pubkey = pubkey!("xorcaYqbXUNz3474ubUMJAdu2xgPsew3rUCe5ughT3N");
+pub const XORCA_PROGRAM_ID: Pubkey = pubkey!("StaKE6XNKVVhG8Qu9hDJBqCW3eRe7MDGLz17nJZetLT");
+pub const ATA_PROGRAM_ID: Pubkey = pubkey!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 // In test mode, we use a different deployer address that we can generate a keypair for
-pub const DEPLOYER_ADDRESS: Pubkey =
-    solana_sdk::pubkey!("9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj");
+pub const DEPLOYER_ADDRESS: Pubkey = pubkey!("9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj");
 
 struct TestContext {
     svm: Rc<RefCell<LiteSVM>>,
@@ -221,11 +217,11 @@ impl TestContext {
     }
 
     // Helper methods to expose SVM functionality
-    pub fn get_sysvar<T: solana_sdk::sysvar::Sysvar>(&self) -> T {
+    pub fn get_sysvar<T: Sysvar + SysvarId + DeserializeOwned>(&self) -> T {
         self.svm.borrow().get_sysvar::<T>()
     }
 
-    pub fn set_sysvar<T: solana_sdk::sysvar::Sysvar>(&self, sysvar: &T) {
+    pub fn set_sysvar<T: Sysvar + SysvarId + SysvarSerialize>(&self, sysvar: &T) {
         self.svm.borrow_mut().set_sysvar::<T>(sysvar);
     }
 

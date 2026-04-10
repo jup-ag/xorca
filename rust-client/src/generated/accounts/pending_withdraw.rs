@@ -52,7 +52,7 @@ impl<'a> TryFrom<&solana_account_info::AccountInfo<'a>> for PendingWithdraw {
 
 #[cfg(feature = "fetch")]
 pub fn fetch_pending_withdraw(
-    rpc: &solana_client::rpc_client::RpcClient,
+    rpc: &solana_rpc_client::rpc_client::RpcClient,
     address: &solana_pubkey::Pubkey,
 ) -> Result<crate::shared::DecodedAccount<PendingWithdraw>, std::io::Error> {
     let accounts = fetch_all_pending_withdraw(rpc, &[*address])?;
@@ -61,7 +61,7 @@ pub fn fetch_pending_withdraw(
 
 #[cfg(feature = "fetch")]
 pub fn fetch_all_pending_withdraw(
-    rpc: &solana_client::rpc_client::RpcClient,
+    rpc: &solana_rpc_client::rpc_client::RpcClient,
     addresses: &[solana_pubkey::Pubkey],
 ) -> Result<Vec<crate::shared::DecodedAccount<PendingWithdraw>>, std::io::Error> {
     let accounts = rpc
@@ -86,7 +86,7 @@ pub fn fetch_all_pending_withdraw(
 
 #[cfg(feature = "fetch")]
 pub fn fetch_maybe_pending_withdraw(
-    rpc: &solana_client::rpc_client::RpcClient,
+    rpc: &solana_rpc_client::rpc_client::RpcClient,
     address: &solana_pubkey::Pubkey,
 ) -> Result<crate::shared::MaybeAccount<PendingWithdraw>, std::io::Error> {
     let accounts = fetch_all_maybe_pending_withdraw(rpc, &[*address])?;
@@ -95,7 +95,7 @@ pub fn fetch_maybe_pending_withdraw(
 
 #[cfg(feature = "fetch")]
 pub fn fetch_all_maybe_pending_withdraw(
-    rpc: &solana_client::rpc_client::RpcClient,
+    rpc: &solana_rpc_client::rpc_client::RpcClient,
     addresses: &[solana_pubkey::Pubkey],
 ) -> Result<Vec<crate::shared::MaybeAccount<PendingWithdraw>>, std::io::Error> {
     let accounts = rpc

@@ -46,7 +46,7 @@ solana-instruction = { version = "3" }
 solana-program-error = { version = "3" }
 solana-cpi = { version = "3" }
 solana-account-decoder = { version = "3", optional = true }
-solana-account = { version = "3" }
+solana-account = { version = "4" }
 solana-program-pack = { version = "3", optional = true }
 solana-commitment-config = { version = "3", optional = true }
 thiserror = { version = "^2.0" }
